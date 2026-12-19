@@ -17,4 +17,5 @@ public protocol BookRepository: Sendable {
 
 public enum BookRepositoryError: Error, Equatable {
     case emptyGenreName
+    case unavailable
 }

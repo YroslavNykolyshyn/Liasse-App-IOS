@@ -4,6 +4,7 @@ import PackageDescription
 
 let package = Package(
     name: "LiasseModules",
+    defaultLocalization: "en",
     platforms: [
         .iOS(.v17)
     ],
@@ -52,7 +53,8 @@ let package = Package(
         .target(
             name: "UICore",
             dependencies: ["SharedApp", "Model"],
-            path: "ui/core/Sources"
+            path: "ui/core/Sources",
+            resources: [.process("Resources")]
         ),
         .featureTarget(name: "UIHome", path: "ui/home/Sources"),
         .featureTarget(name: "UILibrary", path: "ui/library/Sources"),

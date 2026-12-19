@@ -1,0 +1,27 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Add book cover": {},
+    "Add custom genre": {},
+    "Are you sure you want to delete %@? Books assigned to this genre will no longer have a genre.": {},
+    "Author cannot exceed 100 characters": {},
+    "Author is required": {},
+    "Author must contain at least 2 characters": {},
+    "Book cover": {},
+    "Cancel": {},
+    "Change cover": {},
+    "Delete": {},
+    "Delete custom genre": {},
+    "Delete genre?": {},
+    "Genre": {},
+    "New genre": {},
+    "None": {},
+    "Save genre": {},
+    "Title cannot exceed 120 characters": {},
+    "Title is required": {},
+    "Title must contain at least 2 characters": {},
+    "Total pages must be between 1 and 100,000": {},
+    "Your genre": {}
+  },
+  "version": "1.0"
+}
