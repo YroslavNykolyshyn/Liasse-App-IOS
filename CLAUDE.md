@@ -19,6 +19,10 @@ Read and follow these documents before doing any work:
 - **[BRANCHING.md](BRANCHING.md)**: how to create branches and merge changes (`main` is the release branch, `develop` is for development, `feature/*` and `bugfix/*` branch only from `develop`).
 - **[CODE_STYLE.md](CODE_STYLE.md)**: Swift and SwiftUI code style. Follow it whenever you write or change code.
 
+**Use native components.** Tabs, navigation, search, input fields, lists, forms, alerts, sheets and icons use the
+native SwiftUI/iOS components, not custom copies of the Android design. Build a custom component only when no native
+one fits, and ask first. See [CODE_STYLE.md](CODE_STYLE.md#native-components-first).
+
 ## Project structure
 
 The project is split into modules that mirror the Android app's Gradle modules
