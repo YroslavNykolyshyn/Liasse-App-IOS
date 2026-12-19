@@ -44,6 +44,37 @@ func loadUser(id: String) async throws -> User {
 }
 ```
 
+## Native components first
+
+Use native SwiftUI and iOS components whenever one exists for the job. Don't build a custom component that
+copies the Android design: the Android app defines **what** a screen does, and iOS defines **how** it looks
+and behaves.
+
+| Need                       | Use                                                                    |
+|----------------------------|------------------------------------------------------------------------|
+| Tabs / bottom navigation   | `TabView`                                                              |
+| Navigation between screens | `NavigationStack`, `NavigationLink`, `.navigationDestination`          |
+| Search                     | `.searchable`                                                          |
+| Text input                 | `TextField`, `SecureField`, `TextEditor`                               |
+| Forms and settings         | `Form`, `Section`, `Toggle`, `Picker`, `Stepper`                       |
+| Lists                      | `List`, `.swipeActions`, `.refreshable`                                |
+| Dates                      | `DatePicker`                                                           |
+| Menus and actions          | `Menu`, `.contextMenu`, `.confirmationDialog`, `.toolbar`              |
+| Alerts                     | `.alert`                                                               |
+| Modal screens              | `.sheet`, `.fullScreenCover`, `.presentationDetents`                   |
+| Progress                   | `ProgressView`, `Gauge`                                                |
+| Icons                      | SF Symbols (`Image(systemName:)`)                                      |
+| Images from the network    | `AsyncImage`                                                           |
+| Camera and barcode scanning | VisionKit `DataScannerViewController`                                 |
+
+- Style native components with standard modifiers (`.tint`, `.font`, `.foregroundStyle`, `.listStyle`,
+  `.buttonStyle`, `.textFieldStyle`) and `AppColors`. Don't replace them with a custom view to match Android
+  pixel for pixel.
+- Build a custom component only when no native one can do the job. Before writing one, explain why the native
+  component doesn't fit and get approval.
+- **For Claude:** if a task or a design asks for a custom version of something iOS already provides, use the
+  native component and say so, or ask first.
+
 ## SwiftUI
 
 - **MVVM** architecture: the View only renders, and logic lives in the view model.
