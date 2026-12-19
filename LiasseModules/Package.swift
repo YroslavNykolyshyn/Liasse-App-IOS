@@ -57,7 +57,12 @@ let package = Package(
             resources: [.process("Resources")]
         ),
         .featureTarget(name: "UIHome", path: "ui/home/Sources"),
-        .featureTarget(name: "UILibrary", path: "ui/library/Sources"),
+        .featureTarget(name: "UILibrary", path: "ui/library/Sources", resources: [.process("Resources")]),
+        .testTarget(
+            name: "UILibraryTests",
+            dependencies: ["UILibrary", "Model", "SharedApp"],
+            path: "ui/library/Tests"
+        ),
         .featureTarget(name: "UIPreferences", path: "ui/preferences/Sources"),
         .featureTarget(name: "UIStats", path: "ui/stats/Sources"),
         .featureTarget(name: "UIGame", path: "ui/game/Sources"),
@@ -66,11 +71,12 @@ let package = Package(
 )
 
 extension Target {
-    static func featureTarget(name: String, path: String) -> Target {
+    static func featureTarget(name: String, path: String, resources: [Resource]? = nil) -> Target {
         .target(
             name: name,
             dependencies: ["UICore", "Model", "SharedApp"],
-            path: path
+            path: path,
+            resources: resources
         )
     }
 }

@@ -1,0 +1,18 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ will be removed from your library.": {},
+    "Add to favorites": {},
+    "Add your first book or start tracking your reading journey.": {},
+    "Already read": {},
+    "Delete": {},
+    "Delete book?": {},
+    "Favorite": {},
+    "Library": {},
+    "No rating": {},
+    "Remove from favorites": {},
+    "Search books, authors...": {},
+    "Your library is empty.": {}
+  },
+  "version": "1.0"
+}

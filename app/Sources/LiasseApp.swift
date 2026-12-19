@@ -25,6 +25,7 @@ struct LiasseApp: App {
         WindowGroup {
             RootView()
                 .environment(\.bookRepository, bookRepository)
+                .environment(\.appLogger, logger)
                 .task {
                     await seedGenres()
                 }
