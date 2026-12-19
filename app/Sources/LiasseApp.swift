@@ -1,14 +1,7 @@
-//
-//  MyFirstAppApp.swift
-//  
-//
-//  Created by Yaroslav Nyko on 19.12.2026..
-//
-
 import SwiftUI
 
 @main
-struct MyFirstAppApp: App {
+struct LiasseApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
