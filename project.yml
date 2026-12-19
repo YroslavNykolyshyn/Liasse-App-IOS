@@ -8,7 +8,7 @@ options:
 
 packages:
   LiasseModules:
-    path: Modules
+    path: LiasseModules
 
 settings:
   base:

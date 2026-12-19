@@ -25,21 +25,21 @@ The project is split into modules that mirror the Android app's Gradle modules
 ([YroslavNykolyshyn/Liasse-App](https://github.com/YroslavNykolyshyn/Liasse-App)), so the same feature lives in the
 same place on both platforms.
 
-| Folder                    | Swift module    | Android module    | Purpose                                        |
+| Folder                         | Swift module    | Android module    | Purpose                                        |
 |---------------------------|-----------------|-------------------|------------------------------------------------|
 | `app/`                    | `Liasse` (app)  | `:app`            | App entry point, navigation, dependency wiring |
-| `Modules/sharedapp/`      | `SharedApp`     | `:sharedapp`      | Logger, network and lifecycle abstractions     |
-| `Modules/data/database/`  | `Database`      | `:data:database`  | Local storage                                  |
-| `Modules/api/`            | `API`           | `:api`            | Google Books and Supabase clients              |
-| `Modules/data/model/`     | `Model`         | `:data:model`     | Domain models and repositories                 |
-| `Modules/sync/`           | `Sync`          | `:sync`           | Local ↔ cloud sync                             |
-| `Modules/ui/core/`        | `UICore`        | `:ui:core`        | Theme, shared widgets, navigation              |
-| `Modules/ui/home/`        | `UIHome`        | `:ui:home`        | Home screen, books in progress and to read     |
-| `Modules/ui/library/`     | `UILibrary`     | `:ui:library`     | Library list, add and edit book                |
-| `Modules/ui/preferences/` | `UIPreferences` | `:ui:preferences` | Settings and account                           |
-| `Modules/ui/stats/`       | `UIStats`       | `:ui:stats`       | Reading stats, goals, achievements             |
-| `Modules/ui/game/`        | `UIGame`        | `:ui:game`        | Book Flight game                               |
-| `Modules/ui/scanner/`     | `UIScanner`     | `:ui:scanner`     | ISBN barcode scanner                           |
+| `LiasseModules/sharedapp/`      | `SharedApp`     | `:sharedapp`      | Logger, network and lifecycle abstractions     |
+| `LiasseModules/data/database/`  | `Database`      | `:data:database`  | Local storage                                  |
+| `LiasseModules/api/`            | `API`           | `:api`            | Google Books and Supabase clients              |
+| `LiasseModules/data/model/`     | `Model`         | `:data:model`     | Domain models and repositories                 |
+| `LiasseModules/sync/`           | `Sync`          | `:sync`           | Local ↔ cloud sync                             |
+| `LiasseModules/ui/core/`        | `UICore`        | `:ui:core`        | Theme, shared widgets, navigation              |
+| `LiasseModules/ui/home/`        | `UIHome`        | `:ui:home`        | Home screen, books in progress and to read     |
+| `LiasseModules/ui/library/`     | `UILibrary`     | `:ui:library`     | Library list, add and edit book                |
+| `LiasseModules/ui/preferences/` | `UIPreferences` | `:ui:preferences` | Settings and account                           |
+| `LiasseModules/ui/stats/`       | `UIStats`       | `:ui:stats`       | Reading stats, goals, achievements             |
+| `LiasseModules/ui/game/`        | `UIGame`        | `:ui:game`        | Book Flight game                               |
+| `LiasseModules/ui/scanner/`     | `UIScanner`     | `:ui:scanner`     | ISBN barcode scanner                           |
 
 Dependencies between modules follow the Android app:
 
@@ -51,7 +51,7 @@ Dependencies between modules follow the Android app:
 
 ### Build files
 
-- **[Modules/Package.swift](Modules/Package.swift)**: the Swift package with every module. Add a new module here.
+- **[LiasseModules/Package.swift](LiasseModules/Package.swift)**: the Swift package with every module. Add a new module here.
 - **[project.yml](project.yml)**: the app target, generated into an Xcode project by
   [XcodeGen](https://github.com/yonaskolb/XcodeGen). The `.xcodeproj` is not committed.
 
