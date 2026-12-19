@@ -71,6 +71,17 @@ open Liasse.xcodeproj
 
 Run `xcodegen generate` again after pulling changes to `project.yml` or adding files to `app/`.
 
+## Tests
+
+Tests use [Swift Testing](https://developer.apple.com/documentation/testing) and live next to their module
+(for example `LiasseModules/data/model/Tests`). The package is iOS-only, so run them on a simulator:
+
+```bash
+cd LiasseModules && xcodebuild test -scheme LiasseModules-Package -destination 'platform=iOS Simulator,name=iPhone 16'
+```
+
+Use any simulator installed on your Mac in place of `iPhone 16`. In Xcode, open `LiasseModules/Package.swift` and press ⌘U.
+
 ## Logging
 
 Log through the `AppLogger` protocol from `SharedApp` (implemented by `OSLogLogger`), not `print` or `os.Logger`
