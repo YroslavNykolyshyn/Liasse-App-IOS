@@ -6,35 +6,40 @@ import UIPreferences
 import UIStats
 
 struct RootView: View {
-    @State private var navigator = AppNavigator()
+    @State private var selectedTab: AppTab = .home
 
     var body: some View {
-        NavigationStack(path: $navigator.path) {
-            tabContent
-                .background(AppColors.background)
-        }
-        .safeAreaInset(edge: .bottom) {
-            if navigator.isOnTabRoot {
-                BottomBarNavigation(selectedTab: navigator.selectedTab) { tab in
-                    navigator.switchTab(to: tab)
-                }
+        TabView(selection: $selectedTab) {
+            tab(.home, title: "Home", systemImage: "house") {
+                HomeView()
+            }
+            tab(.library, title: "Library", systemImage: "books.vertical") {
+                LibraryView()
+            }
+            tab(.stats, title: "Stats", systemImage: "chart.bar") {
+                StatsView()
+            }
+            tab(.preferences, title: "Preferences", systemImage: "gearshape") {
+                PreferencesView()
             }
         }
-        .environment(navigator)
+        .tint(AppColors.primary)
     }
 
-    @ViewBuilder
-    private var tabContent: some View {
-        switch navigator.selectedTab {
-        case .home:
-            HomeView()
-        case .library:
-            LibraryView()
-        case .stats:
-            StatsView()
-        case .preferences:
-            PreferencesView()
+    private func tab<Content: View>(
+        _ appTab: AppTab,
+        title: LocalizedStringKey,
+        systemImage: String,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        NavigationStack {
+            content()
+                .background(AppColors.background)
         }
+        .tabItem {
+            Label(title, systemImage: systemImage)
+        }
+        .tag(appTab)
     }
 }
 
