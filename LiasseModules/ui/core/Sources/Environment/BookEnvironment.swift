@@ -1,9 +1,11 @@
 import Model
+import SharedApp
 import SwiftUI
 
 public extension EnvironmentValues {
     @Entry var bookRepository: any BookRepository = UnavailableBookRepository()
     @Entry var bookCoverStorage = BookCoverStorage()
+    @Entry var appLogger: any AppLogger = OSLogLogger()
 }
 
 struct UnavailableBookRepository: BookRepository {
