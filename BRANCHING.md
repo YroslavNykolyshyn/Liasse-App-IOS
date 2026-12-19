@@ -1,59 +1,41 @@
-# Стратегія гілок (Branching)
+# Branching Strategy
 
-Цей документ описує, як створювати гілки та вливати зміни в репозиторії **Liasse-App-IOS**.
+This document describes how to create branches and merge changes in the **Liasse-App-IOS** repository.
 
-## Основні гілки
+## Main branches
 
-| Гілка     | Призначення                                                                 |
+| Branch    | Purpose                                                                     |
 |-----------|-----------------------------------------------------------------------------|
-| `main`    | **Релізна гілка.** Містить лише стабільний код, який пішов (або йде) у реліз. Напряму в `main` ніхто не комітить. |
-| `develop` | **Гілка розробки.** Сюди вливаються всі готові фічі та багфікси. Саме з неї створюються всі робочі гілки. |
+| `main`    | **Release branch.** Holds only stable code that has shipped (or is shipping). Nobody commits to `main` directly. |
+| `develop` | **Development branch.** All finished features and bug fixes are merged here. Every working branch is created from it. |
 
 ```
-main      ──●────────────────────●──────────────  (релізи)
+main      ──●────────────────────●──────────────  (releases)
              \                  /
-develop       ●──●──●──●──●──●──●──●──●──────────  (інтеграція)
+develop       ●──●──●──●──●──●──●──●──●──────────  (integration)
                  \     /  \     /
 feature/...       ●──●     \   /
 bugfix/...                  ●─●
 ```
 
-## Робочі гілки
+## Working branches
 
-Усі робочі гілки **створюються тільки від `develop`** і **вливаються тільки назад у `develop`**.
+Every working branch is **created only from `develop`** and **merged only back into `develop`**.
 
-| Тип       | Префікс     | Коли використовувати                          | Приклад                         |
-|-----------|-------------|-----------------------------------------------|---------------------------------|
-| Фіча      | `feature/`  | Новий функціонал, покращення                  | `feature/login-screen`          |
-| Багфікс   | `bugfix/`   | Виправлення помилки, знайденої в `develop`    | `bugfix/crash-on-profile-open`  |
+| Type    | Prefix     | When to use                              | Example                         |
+|---------|------------|------------------------------------------|---------------------------------|
+| Feature | `feature/` | New functionality or improvements        | `feature/login-screen`          |
+| Bug fix | `bugfix/`  | Fixing a bug found in `develop`          | `bugfix/crash-on-profile-open`  |
 
-### Правила іменування
+### Naming rules
 
-- Тільки латиниця в нижньому регістрі, слова через дефіс: `feature/push-notifications`.
-- Назва коротко описує суть змін.
-- Якщо є задача в трекері — додайте її номер: `feature/LIA-123-login-screen`, `bugfix/LIA-456-fix-crash`.
+- Lowercase Latin letters only, words separated by hyphens: `feature/push-notifications`.
+- The name briefly describes the change.
+- If there is a tracker ticket, include its number: `feature/LIA-123-login-screen`, `bugfix/LIA-456-fix-crash`.
 
-## Як створити гілку
+## Creating a branch
 
-### Фіча
-
-```bash
-git checkout develop
-```
-
-```bash
-git pull origin develop
-```
-
-```bash
-git checkout -b feature/назва-фічі
-```
-
-```bash
-git push -u origin feature/назва-фічі
-```
-
-### Багфікс
+### Feature
 
 ```bash
 git checkout develop
@@ -64,18 +46,36 @@ git pull origin develop
 ```
 
 ```bash
-git checkout -b bugfix/назва-багфіксу
+git checkout -b feature/feature-name
 ```
 
 ```bash
-git push -u origin bugfix/назва-багфіксу
+git push -u origin feature/feature-name
 ```
 
-> ⚠️ Перед створенням гілки обов'язково оновіть `develop` (`git pull`), щоб починати роботу з актуального коду.
+### Bug fix
 
-## Як влити зміни
+```bash
+git checkout develop
+```
 
-1. Перед створенням Pull Request підтягніть свіжий `develop` у свою гілку:
+```bash
+git pull origin develop
+```
+
+```bash
+git checkout -b bugfix/bugfix-name
+```
+
+```bash
+git push -u origin bugfix/bugfix-name
+```
+
+> ⚠️ Always update `develop` (`git pull`) before creating a branch, so you start from the latest code.
+
+## Merging changes
+
+1. Before opening a Pull Request, bring the latest `develop` into your branch:
 
    ```bash
    git fetch origin
@@ -85,14 +85,14 @@ git push -u origin bugfix/назва-багфіксу
    git merge origin/develop
    ```
 
-2. Створіть **Pull Request** зі своєї гілки в `develop` (не в `main`!).
-3. PR має пройти code review (мінімум 1 апрув) та всі перевірки CI.
-4. Після мержу видаліть робочу гілку.
+2. Open a **Pull Request** from your branch into `develop` (not `main`!).
+3. The PR needs a code review (at least 1 approval) and must pass all CI checks.
+4. Delete the working branch after it is merged.
 
-## Реліз
+## Release
 
-1. Коли `develop` стабільний і готовий до релізу, створюється Pull Request з `develop` у `main`.
-2. Після мержу в `main` ставиться тег версії:
+1. When `develop` is stable and ready to ship, open a Pull Request from `develop` into `main`.
+2. After it is merged into `main`, tag the version:
 
    ```bash
    git checkout main
@@ -110,14 +110,14 @@ git push -u origin bugfix/назва-багфіксу
    git push origin v1.0.0
    ```
 
-## Коротко: що можна і що не можна
+## Quick reference: do's and don'ts
 
-✅ Можна:
-- Створювати `feature/*` і `bugfix/*` від `develop`.
-- Вливати `feature/*` і `bugfix/*` у `develop` через Pull Request.
-- Вливати `develop` у `main` під час релізу.
+✅ Do:
+- Create `feature/*` and `bugfix/*` from `develop`.
+- Merge `feature/*` and `bugfix/*` into `develop` through a Pull Request.
+- Merge `develop` into `main` when releasing.
 
-❌ Не можна:
-- Комітити напряму в `main` або `develop`.
-- Створювати робочі гілки від `main`.
-- Вливати `feature/*` або `bugfix/*` напряму в `main`.
+❌ Don't:
+- Commit directly to `main` or `develop`.
+- Create working branches from `main`.
+- Merge `feature/*` or `bugfix/*` directly into `main`.

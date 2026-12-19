@@ -1,3 +1,3 @@
 # Liasse-App-IOS
 
-Правила роботи з гілками описані в [BRANCHING.md](BRANCHING.md).
+Branching rules are described in [BRANCHING.md](BRANCHING.md).
