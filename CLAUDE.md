@@ -18,3 +18,60 @@ Read and follow these documents before doing any work:
 
 - **[BRANCHING.md](BRANCHING.md)**: how to create branches and merge changes (`main` is the release branch, `develop` is for development, `feature/*` and `bugfix/*` branch only from `develop`).
 - **[CODE_STYLE.md](CODE_STYLE.md)**: Swift and SwiftUI code style. Follow it whenever you write or change code.
+
+## Project structure
+
+The project is split into modules that mirror the Android app's Gradle modules
+([YroslavNykolyshyn/Liasse-App](https://github.com/YroslavNykolyshyn/Liasse-App)), so the same feature lives in the
+same place on both platforms.
+
+| Folder                    | Swift module    | Android module    | Purpose                                        |
+|---------------------------|-----------------|-------------------|------------------------------------------------|
+| `app/`                    | `Liasse` (app)  | `:app`            | App entry point, navigation, dependency wiring |
+| `Modules/sharedapp/`      | `SharedApp`     | `:sharedapp`      | Logger, network and lifecycle abstractions     |
+| `Modules/data/database/`  | `Database`      | `:data:database`  | Local storage                                  |
+| `Modules/api/`            | `API`           | `:api`            | Google Books and Supabase clients              |
+| `Modules/data/model/`     | `Model`         | `:data:model`     | Domain models and repositories                 |
+| `Modules/sync/`           | `Sync`          | `:sync`           | Local ↔ cloud sync                             |
+| `Modules/ui/core/`        | `UICore`        | `:ui:core`        | Theme, shared widgets, navigation              |
+| `Modules/ui/home/`        | `UIHome`        | `:ui:home`        | Home screen, books in progress and to read     |
+| `Modules/ui/library/`     | `UILibrary`     | `:ui:library`     | Library list, add and edit book                |
+| `Modules/ui/preferences/` | `UIPreferences` | `:ui:preferences` | Settings and account                           |
+| `Modules/ui/stats/`       | `UIStats`       | `:ui:stats`       | Reading stats, goals, achievements             |
+| `Modules/ui/game/`        | `UIGame`        | `:ui:game`        | Book Flight game                               |
+| `Modules/ui/scanner/`     | `UIScanner`     | `:ui:scanner`     | ISBN barcode scanner                           |
+
+Dependencies between modules follow the Android app:
+
+- `Model` depends on `Database`, `API`, `SharedApp`.
+- `Sync` depends on `Database`, `API`, `SharedApp`, `Model`.
+- `UICore` depends on `SharedApp`, `Model`.
+- Every `UI*` feature module depends on `UICore`, `Model`, `SharedApp`. Feature modules never depend on each other.
+- The app depends on `SharedApp`, `Model`, `Sync`, `UICore` and every feature module.
+
+### Build files
+
+- **[Modules/Package.swift](Modules/Package.swift)**: the Swift package with every module. Add a new module here.
+- **[project.yml](project.yml)**: the app target, generated into an Xcode project by
+  [XcodeGen](https://github.com/yonaskolb/XcodeGen). The `.xcodeproj` is not committed.
+
+To open the project:
+
+```bash
+brew install xcodegen
+```
+
+```bash
+xcodegen generate
+```
+
+```bash
+open Liasse.xcodeproj
+```
+
+Run `xcodegen generate` again after pulling changes to `project.yml` or adding files to `app/`.
+
+## Logging
+
+Log through the `AppLogger` protocol from `SharedApp` (implemented by `OSLogLogger`), not `print` or `os.Logger`
+directly. Never log personal data: log ids and counts, not emails, names, titles or tokens.

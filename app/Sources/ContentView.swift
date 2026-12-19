@@ -1,13 +1,4 @@
-// xcode: set sdk=iOS
-
-//
-//  MainActivity.swift
-//  
-//
-//  Created by Yaroslav Nyko on 19.12.2026..
-//
 import SwiftUI
-
 
 struct ContentView: View {
     var body: some View {
