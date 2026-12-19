@@ -52,7 +52,7 @@ and behaves.
 
 | Need                       | Use                                                                    |
 |----------------------------|------------------------------------------------------------------------|
-| Tabs / bottom navigation   | `TabView` with `Tab`                                                   |
+| Tabs / bottom navigation   | `TabView`                                                              |
 | Navigation between screens | `NavigationStack`, `NavigationLink`, `.navigationDestination`          |
 | Search                     | `.searchable`                                                          |
 | Text input                 | `TextField`, `SecureField`, `TextEditor`                               |
