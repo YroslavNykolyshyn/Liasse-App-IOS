@@ -1,20 +1,20 @@
 # CLAUDE.md
 
-Інструкції для Claude (і для всіх розробників) щодо роботи з цим репозиторієм.
+Instructions for Claude (and every developer) working in this repository.
 
-## Про проект
+## About the project
 
-**Liasse App iOS** — новий iOS-застосунок Liasse. За функціоналом він повторює наш Android-застосунок: ті самі можливості, екрани, сценарії та бізнес-логіка, але це нативна реалізація для iOS.
+**Liasse App iOS** is the new iOS app for Liasse. It matches our Android app feature for feature: the same capabilities, screens, flows and business logic, built natively for iOS.
 
-- **Мова:** Swift
+- **Language:** Swift
 - **UI:** SwiftUI
-- **Платформа:** iOS
+- **Platform:** iOS
 
-Коли реалізуєш функціонал, орієнтуйся на поведінку Android-застосунку. Але пиши ідіоматичний Swift/SwiftUI-код, а не дослівний переклад з Kotlin чи Android.
+When implementing a feature, use the Android app's behavior as the reference. Write idiomatic Swift/SwiftUI code, not a line-by-line port from Kotlin/Android.
 
-## Обов'язкові правила
+## Required reading
 
-Перед будь-якою роботою прочитай і дотримуйся цих документів:
+Read and follow these documents before doing any work:
 
-- **[BRANCHING.md](BRANCHING.md)** — як створювати гілки та вливати зміни (`main` — релізна, `develop` — розробка, `feature/*` і `bugfix/*` тільки від `develop`).
-- **[CODE_STYLE.md](CODE_STYLE.md)** — стиль коду на Swift і SwiftUI. Дотримуйся його щоразу, коли пишеш або змінюєш код.
+- **[BRANCHING.md](BRANCHING.md)**: how to create branches and merge changes (`main` is the release branch, `develop` is for development, `feature/*` and `bugfix/*` branch only from `develop`).
+- **[CODE_STYLE.md](CODE_STYLE.md)**: Swift and SwiftUI code style. Follow it whenever you write or change code.

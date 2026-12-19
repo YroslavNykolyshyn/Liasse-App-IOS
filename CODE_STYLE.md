@@ -1,39 +1,39 @@
 # Code Style (Swift / SwiftUI)
 
-Правила оформлення коду в **Liasse-App-IOS**. Базою є [Swift API Design Guidelines](https://www.swift.org/documentation/api-design-guidelines/), а нижче наведено правила, специфічні для проекту.
+Code style rules for **Liasse-App-IOS**. The baseline is the [Swift API Design Guidelines](https://www.swift.org/documentation/api-design-guidelines/); the rules below are specific to this project.
 
-## Загальне
+## General
 
-- Відступ: **4 пробіли**, без табів.
-- Довжина рядка: до **120 символів**.
-- Один основний тип на файл. Назва файлу збігається з назвою типу: `LoginView.swift` → `struct LoginView`.
-- Не залишай закоментований код, `print(...)` для дебагу та невикористані `import`.
-- Мова коду, назв і коментарів — **англійська**.
+- Indentation: **4 spaces**, no tabs.
+- Line length: up to **120 characters**.
+- One main type per file, and the file is named after it: `LoginView.swift` → `struct LoginView`.
+- No commented-out code, debug `print(...)` calls or unused `import`s.
+- Code, names and comments are in **English**.
 
-## Іменування
+## Naming
 
-| Що                                   | Стиль           | Приклад                          |
-|--------------------------------------|-----------------|----------------------------------|
-| Типи (`struct`, `class`, `enum`, `protocol`) | `UpperCamelCase` | `UserProfile`, `AuthService`     |
-| Змінні, константи, функції, кейси `enum`     | `lowerCamelCase` | `userName`, `fetchUser()`, `.loading` |
-| SwiftUI-екрани                       | суфікс `View`   | `LoginView`, `ProfileView`       |
-| ViewModel                            | суфікс `ViewModel` | `LoginViewModel`              |
-| Булеві значення                      | `is` / `has` / `should` | `isLoading`, `hasAccess`  |
+| What                                         | Style              | Example                               |
+|----------------------------------------------|--------------------|---------------------------------------|
+| Types (`struct`, `class`, `enum`, `protocol`) | `UpperCamelCase`   | `UserProfile`, `AuthService`          |
+| Variables, constants, functions, `enum` cases | `lowerCamelCase`   | `userName`, `fetchUser()`, `.loading` |
+| SwiftUI screens                              | `View` suffix      | `LoginView`, `ProfileView`            |
+| View models                                  | `ViewModel` suffix | `LoginViewModel`                      |
+| Booleans                                     | `is` / `has` / `should` | `isLoading`, `hasAccess`         |
 
-- Назви мають бути зрозумілими без скорочень: `userRepository`, а не `usrRepo`.
-- Протоколи, що описують можливість, мають суфікс `-able`/`-ing` (`Cacheable`). Протоколи, що описують сутність, називаються іменником (`UserRepository`).
+- Names should be clear without abbreviations: `userRepository`, not `usrRepo`.
+- Protocols that describe a capability end in `-able`/`-ing` (`Cacheable`). Protocols that describe a thing are nouns (`UserRepository`).
 
-## Мова Swift
+## Swift
 
-- За замовчуванням використовуй `let`, а `var` лише коли значення справді змінюється.
-- За замовчуванням використовуй `struct`. `class` бери лише тоді, коли потрібна reference-семантика.
-- Позначай класи як `final`, якщо від них не наслідуються.
-- Використовуй мінімально потрібний рівень доступу: `private` за замовчуванням, `internal`/`public` лише за потреби.
-- **Без force unwrap (`!`) і `try!`.** Використовуй `guard let`, `if let` або `??`.
-- Для раннього виходу використовуй `guard`.
-- Пропускай `self.`, коли він не обов'язковий.
-- Для асинхронного коду використовуй `async/await` і `Task`, а не completion handler'и.
-- Помилки описуй через `enum`, що реалізує `Error`.
+- Use `let` by default, and `var` only when the value actually changes.
+- Use `struct` by default. Use `class` only when you need reference semantics.
+- Mark classes `final` unless they are meant to be subclassed.
+- Use the narrowest access level that works: `private` by default, `internal`/`public` only when needed.
+- **No force unwraps (`!`) and no `try!`.** Use `guard let`, `if let` or `??`.
+- Use `guard` for early exits.
+- Omit `self.` where it is not required.
+- Use `async/await` and `Task` for asynchronous code, not completion handlers.
+- Model errors as an `enum` that conforms to `Error`.
 
 ```swift
 func loadUser(id: String) async throws -> User {
@@ -46,14 +46,14 @@ func loadUser(id: String) async throws -> User {
 
 ## SwiftUI
 
-- Архітектура **MVVM**: View відповідає лише за відображення, логіка живе у ViewModel.
-- ViewModel позначається як `@MainActor` і `@Observable` (або `ObservableObject`, якщо цього вимагає мінімальна версія iOS).
-- Якщо `body` стає завеликим (приблизно від 40 рядків), винось частини в окремі `View` або в `private var` / `private func`.
-- Не роби важкої роботи всередині `body`: мережа й обчислення мають бути у ViewModel або в `.task {}`.
-- `@State` і `@StateObject` завжди мають бути `private`.
-- Кожен `View` має `#Preview`.
-- Кольори, шрифти й відступи бери з єдиного місця (ресурси `Assets`, `extension Color` тощо), а не хардкодь у кожному `View`.
-- Порядок модифікаторів: спочатку розмір і відступи (`frame`, `padding`), потім вигляд (`background`, `foregroundStyle`, `clipShape`), наприкінці поведінка (`onTapGesture`, `task`, `sheet`).
+- **MVVM** architecture: the View only renders, and logic lives in the view model.
+- Mark view models `@MainActor` and `@Observable` (or `ObservableObject` if the minimum iOS version requires it).
+- When a `body` grows large (around 40 lines or more), extract parts into separate `View`s or into `private var` / `private func`.
+- No heavy work inside `body`: networking and computation belong in the view model or in `.task {}`.
+- `@State` and `@StateObject` properties are always `private`.
+- Every `View` has a `#Preview`.
+- Take colors, fonts and spacing from one shared place (`Assets`, an `extension Color`, etc.), not hard-coded in each `View`.
+- Modifier order: size and spacing first (`frame`, `padding`), then appearance (`background`, `foregroundStyle`, `clipShape`), then behavior last (`onTapGesture`, `task`, `sheet`).
 
 ```swift
 struct LoginView: View {
@@ -85,12 +85,12 @@ struct LoginView: View {
 }
 ```
 
-## Структура файлу
+## File layout
 
-1. `import`
-2. Основний тип
-3. Розширення (`extension`) для протоколів, кожне відокремлене `// MARK: - НазваПротоколу`
-4. `#Preview` (для `View`)
+1. `import`s
+2. The main type
+3. Extensions (`extension`), each protocol conformance under its own `// MARK: - ProtocolName`
+4. `#Preview` (for `View`s)
 
 ```swift
 import SwiftUI
@@ -106,7 +106,7 @@ private extension ProfileView { ... }
 }
 ```
 
-## Коментарі
+## Comments
 
-- Код має бути зрозумілим без коментарів. Коментар пояснює **чому**, а не **що**.
-- Для публічних API пиши документацію через `///`.
+- Code should be readable without comments. A comment explains **why**, not **what**.
+- Document public APIs with `///`.
