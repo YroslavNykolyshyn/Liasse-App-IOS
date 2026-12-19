@@ -39,6 +39,11 @@ let package = Package(
             dependencies: ["Database", "API", "SharedApp"],
             path: "data/model/Sources"
         ),
+        .testTarget(
+            name: "ModelTests",
+            dependencies: ["Model", "Database", "SharedApp"],
+            path: "data/model/Tests"
+        ),
         .target(
             name: "Sync",
             dependencies: ["Database", "API", "SharedApp", "Model"],
