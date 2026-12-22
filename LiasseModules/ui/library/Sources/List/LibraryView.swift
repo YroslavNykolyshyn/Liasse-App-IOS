@@ -15,6 +15,7 @@ public struct LibraryView: View {
 
 struct LibraryScreen: View {
     @State private var viewModel: LibraryViewModel
+    @State private var isAddingBook = false
 
     init(viewModel: LibraryViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -35,6 +36,22 @@ struct LibraryScreen: View {
         content
             .navigationTitle(Text("Library", bundle: .module))
             .searchable(text: $viewModel.searchQuery, prompt: Text("Search books, authors...", bundle: .module))
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        isAddingBook = true
+                    } label: {
+                        Label {
+                            Text("Add book", bundle: .module)
+                        } icon: {
+                            Image(systemName: "plus")
+                        }
+                    }
+                }
+            }
+            .sheet(isPresented: $isAddingBook) {
+                AddBookView()
+            }
             .task {
                 await viewModel.observeBooks()
             }
@@ -69,6 +86,14 @@ struct LibraryScreen: View {
                 }
             } description: {
                 Text("Add your first book or start tracking your reading journey.", bundle: .module)
+            } actions: {
+                Button {
+                    isAddingBook = true
+                } label: {
+                    Text("Add book to library", bundle: .module)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(AppColors.primary)
             }
         } else if viewModel.visibleBooks.isEmpty {
             ContentUnavailableView.search(text: viewModel.searchQuery)

@@ -2,13 +2,22 @@ import Foundation
 import Model
 import SharedApp
 
+struct FakeRepositoryError: Error {}
+
 actor FakeBookRepository: BookRepository {
     private let books: [BookData]
+    private let genres: [BookGenre]
+    private let failsToSave: Bool
+    private(set) var savedBooks: [BookData] = []
+    private(set) var savedCoverData: [Data?] = []
     private(set) var deletedBookIDs: [String] = []
     private(set) var toggledFavoriteIDs: [String] = []
+    private(set) var deletedGenreIDs: [String] = []
 
-    init(books: [BookData] = []) {
+    init(books: [BookData] = [], genres: [BookGenre] = [], failsToSave: Bool = false) {
         self.books = books
+        self.genres = genres
+        self.failsToSave = failsToSave
     }
 
     nonisolated func observeBooks(status: ReadingStatus) -> AsyncStream<[BookData]> {
@@ -28,14 +37,24 @@ actor FakeBookRepository: BookRepository {
     }
 
     nonisolated func observeGenres() -> AsyncStream<[BookGenre]> {
-        AsyncStream { $0.finish() }
+        let genres = self.genres
+        return AsyncStream { continuation in
+            continuation.yield(genres)
+            continuation.finish()
+        }
     }
 
     func book(id: String) async throws -> BookData? {
         books.first { $0.id == id }
     }
 
-    func saveBook(_ book: BookData, coverImageData: Data?) async throws {}
+    func saveBook(_ book: BookData, coverImageData: Data?) async throws {
+        if failsToSave {
+            throw FakeRepositoryError()
+        }
+        savedBooks.append(book)
+        savedCoverData.append(coverImageData)
+    }
 
     func deleteBook(id: String) async throws {
         deletedBookIDs.append(id)
@@ -49,7 +68,9 @@ actor FakeBookRepository: BookRepository {
         BookGenre(id: name, name: name, isCustom: true)
     }
 
-    func deleteGenre(id: String) async throws {}
+    func deleteGenre(id: String) async throws {
+        deletedGenreIDs.append(id)
+    }
 
     func seedPredefinedGenres() async throws {}
 }
